@@ -4,7 +4,8 @@ Your task is to:
 
 1. [Fork the repository.](https://github.com/plasma-umass/browsix/fork)
 2. Implement a new [utility](https://en.wikipedia.org/wiki/List_of_Unix_commands) not currently in Browsix.
-3. Write a test that exercises that utility.
+3. If this utility requires additional kernel functionality, implement the required system calls kernel-side and in [browser-node](https://github.com/plasma-umass/browsix/blob/master/src/browser-node/syscall.ts)
+4. Write a test that exercises that utility.
 5. Open up a pull request with the utility and test.
 6. Work with us until we merge your fix in.
 
