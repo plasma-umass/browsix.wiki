@@ -4,6 +4,7 @@ Your task is to:
 
 1. [Fork the repository.](https://github.com/plasma-umass/browsix/fork)
 2. Pick a [utility](https://en.wikipedia.org/wiki/List_of_Unix_commands) to implement that is not currently in Browsix.  Some ideas are [listed here](https://github.com/plasma-umass/browsix/issues?q=is%3Aissue+is%3Aopen+label%3Acmd).  Existing commands are in [`/src/bin`](/plasma-umass/browsix/tree/master/src/bin).  When you choose a command, please comment on the open issue that you intend to implement it.  If you choose a utility that doesn't have an open Github Issue, please create one.
+3. Utilities should be implemented in [TypeScript](http://www.typescriptlang.org/)
 3. If this utility requires additional kernel functionality, implement the required system calls kernel-side and in [browser-node](https://github.com/plasma-umass/browsix/blob/master/src/browser-node/syscall.ts)
 4. Write a test that exercises that utility.  Take a look at the existing tests in [`/test`](/plasma-umass/browsix/tree/master/test) for examples.
 5. Open up a pull request with the utility and test.
