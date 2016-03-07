@@ -21,3 +21,15 @@ You should review our [TypeScript Background Information](https://github.com/pla
 ## Questions?
 
 If you have any specific questions, feel free to [email our mailing list](https://groups.google.com/forum/?fromgroups#!forum/plasma-umass-gsoc) or drop into IRC at #plasma-umass@irc.freenode.net.
+
+## Sample workflow
+
+- Look at the man page for the utility, and figure out what it is
+supposed to do at a high level
+- Play around with the version provided by your Linux distribution/Mac in the terminal to get a feel for how it works
+- Look at the simple implementation of that utility in [sbase](http://git.suckless.org/sbase/tree/)
+- Figure out what system calls the utility uses to perform its task -- [strace](https://en.wikipedia.org/wiki/Strace) is a useful tool for this.
+- Look at the node documentation for the [fs module](https://nodejs.org/api/fs.html) to figure out what API calls you will need to make (using the functions that accept a callback, not the ones with names that end in *Sync)
+- work on an implementation in TypeScript - the filename should be `src/bin/$UTILITY.ts` where `$UTILITY` is the traditional Unix name of the utility
+- running `make bin` will compile your typescript to JavaScript, and put versions of the utilities in `fs/usr/bin`.  you can run these versions directly from the command line on your computer outside of the browser -- this will let you compare their behavior to that of the standard linux utilities
+- when you think you have it working well, make a test case for it in `/test` -- look at some of the existing tests for examples.
