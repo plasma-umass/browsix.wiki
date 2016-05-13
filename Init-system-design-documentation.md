@@ -1,8 +1,39 @@
-The goal of an init system for Browsix is to make it easy to run a collection of
-server processes (like redis, a sql server, one or more HTTP servers)
-in a client-side web application, in a declarative way.  For example:
+Purpose:
+========
 
-https://meme.bpowers.net/
+Provide an init system that can be used to manage in-browser services
+used by web applications in a declarative manner, using systemd unit files.
+
+Overview:
+=========
+
+Browsix provides the ability to run traditionally server-side services
+in-browser.  Both web services run as Unix processes and those run in
+containers under systems like Docker, Kubernetes, Mesos provide a way
+to specify the command used to start the executable, along with the
+dependencies of that executable.  We aim to provide the same
+functionaly in-browser, under Browsix, ideally with source-level
+compatability.
+
+Use case:
+=========
+
+A developer has a [meme creator](https://meme.bpowers.net/) that they
+have developed as a traditional client/server web application.  The
+client is written in JavaScript, and the server in Go, and the server
+relies on [redis](http://redis.io/) to store data about recently
+created memes.  We want to be able to run redis + the Go-based web
+server in-browser, without having to write a lot of Browsix-specific
+JavaScript to start up services in the right order, restart them if
+things go wrong, and notify the main JavaScript client when the
+in-Browsix service is ready to handle requests.
+
+Background:
+===========
+
+An example is:
+
+    https://meme.bpowers.net/
 
 This is a little web application that has a JavaScript/HTML UI, and
 talks to a Go HTTP server to generate images.  The client-side
@@ -34,3 +65,47 @@ every day.  It is more that I think they're overkill for what we need,
 and add unnecessary complexity.  The key difference to is is that one
 is a declarative config file (systemd unit files), vs. an imperative,
 turing complete programming language.
+
+
+Requirements:
+=============
+
+- An init system that runs in-Browsix, with unit tests that run
+  in-Browsix and on Linux.  Optional: init system runs on stock Linux,
+  for testing in a VM/container.
+
+- A `systemctl` executable which implements the major commands of the
+  `systemd` provided one, including: `start`, `stop`, `reload`,
+  `restart`, `status`, `isolate`, `list-units`.  This allows for
+  introspection and manipulation of the environment by developers and
+  programmatically.
+
+- Support for unit files, including the Important Sections of unit
+  files listed in [Tables 8.9, 8.10, 8.11,
+  here](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Unit_Files.html).
+
+- Support for `simple`, `forking`, and `oneshot` unit types as lited
+  in [Table 8.10,
+  here](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Unit_Files.html).
+
+- Support for Targets, as described
+  [here](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/System_Administrators_Guide/sect-Managing_Services_with_systemd-Targets.html).
+
+- Tests for all major functionality, such as properly reading in unit
+  files, building a dependency graph, ensuring services are
+  started/restarted, etc.  If there are existing test-suites out there
+  that cover some or all of this, maybe they can be adopted as-is.
+
+Work Plan:
+==========
+
+This will be implemented in `choose1(['Go', 'Typescript', 'C'])`.
+
+(high level milestones: like: `init` can start a binary specified in a
+unit file. `init` can construct a dependency graph.  `systemctl` can
+tell init to start, stop or restart a unit.)
+
+(detail goes here: what is first? reading in unit files?  If something
+seems like it will take longer than 2 days, decompose it into smaller
+pieces)
+
