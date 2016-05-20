@@ -99,10 +99,24 @@ Requirements:
 Work Plan:
 ==========
 
-This will be implemented in `choose1(['Go', 'Typescript', 'C'])`.
+This will be implemented in Go.
 
-(high level milestones: like: `init` can start a binary specified in a
-unit file. `init` can construct a dependency graph.  `systemctl` can
+Milestone 1: `init` can start and stop a service specified in a unit file.
+Details:
+
+Package for managing unit files (reading in, querying)
+- Needs a `Unit` struct that exposes the relevant part of the Unit file for us.
+- iterates over (possible unit) files in several directories (`/usr/lib/systemd/system`, `/etc/systemd/system`, etc).
+- Uses [CoreOS's Go library](https://godoc.org/github.com/coreos/go-systemd/unit) to parse the actual files.
+- has a map of all known units: `map[string]*Unit`
+
+global state:
+- active units
+- `type ActiveUnit struct { definition *Unit; started time.Time; pid int; ... }`
+- map of all active units: `map[string]*ActiveUnit`
+- functions to: start a unit, query for all active units, stop a unit
+
+(additional high level milestones like: `init` can construct a dependency graph.  `systemctl` can
 tell init to start, stop or restart a unit.)
 
 (detail goes here: what is first? reading in unit files?  If something
