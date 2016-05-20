@@ -116,6 +116,17 @@ global state:
 - map of all active units: `map[string]*ActiveUnit`
 - functions to: start a unit, query for all active units, stop a unit
 
+command line program that can:
+- start a unit `systemctl start x`
+- stop a unit `systemctl stop x`
+- show all active units: `systemctl`
+- how does this communicate with `init`? JSON messages on a socket?  writing & reading (possibly JSON) files on a filesystem?
+
+tests:
+- how do we test all of this, so that we're confident that we don't break functionality (without noticing) later in the summer?
+- e.g.: unit tests for: parsing unit files correctly, making sure incorrect files are handled gracefully.
+- e.g.: a test that starts `init` as a subprocess, then spawns `systemctl` commands that talk to this instance of init?  Would need to make sure that `init` didn't have hardcoded paths in it.
+
 (additional high level milestones like: `init` can construct a dependency graph.  `systemctl` can
 tell init to start, stop or restart a unit.)
 
