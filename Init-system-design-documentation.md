@@ -101,8 +101,14 @@ Work Plan:
 
 This will be implemented in Go.
 
-Milestone 1: `init` can start and stop a service specified in a unit file.
-Details:
+### Milestones:
+
+1. `init` can parse a unit file and consequently start or stop the service specified.
+2. `systemctl` can be used to `start` and `stop` services
+3. `systemctl` provides info about all running services
+4. `systemctl status` shows a graph similar to the one in upstream version
+
+### Details:
 
 Package for managing unit files (reading in, querying)
 - Needs a `Unit` struct that exposes the relevant part of the Unit file for us.
@@ -122,15 +128,20 @@ command line program that can:
 - show all active units: `systemctl`
 - how does this communicate with `init`? JSON messages on a socket?  writing & reading (possibly JSON) files on a filesystem?
 
-tests:
+### Tests:
 - how do we test all of this, so that we're confident that we don't break functionality (without noticing) later in the summer?
 - e.g.: unit tests for: parsing unit files correctly, making sure incorrect files are handled gracefully.
-- e.g.: a test that starts `init` as a subprocess, then spawns `systemctl` commands that talk to this instance of init?  Would need to make sure that `init` didn't have hardcoded paths in it.
 
-(additional high level milestones like: `init` can construct a dependency graph.  `systemctl` can
-tell init to start, stop or restart a unit.)
+Tests are going to be written for testing of init system as standalone and as a part of Browsix:
+* The former is mainly consist of testing the exported functions of each package utilising the `testing` package from standard library. 
+* For latter I propose using Mocha.js, which is already used for the shell command tests. The test would create a unit file for each 'type', some of which would be incorrect, enable them, attempt to boot Browsix and compare the output of `systemctl status` of each unit to the expected one. (wouldn't that work?)
 
-(detail goes here: what is first? reading in unit files?  If something
-seems like it will take longer than 2 days, decompose it into smaller
-pieces)
+### Steps:
 
+1. Implement `Parse`, `Start` and `Stop` functions of `unit` package. Write tests. (type: simple, options: WorkingDirectory, ExecFile)
+2. `Reload`, `Restart`, `Status`. Write tests.
+3. Implement `systemctl` (using [Cobra](https://github.com/spf13/cobra)), providing access to already implemented functions in `unit` package
+4. Type: `forking` and `oneshot`
+5. Start working on logging. `list-units`, `list-unit-files`
+6. Targets, dependencies
+7. Lacking unit file options
