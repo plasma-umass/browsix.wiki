@@ -110,17 +110,17 @@ This will be implemented in Go.
 
 ### Details:
 
-Package for managing unit files (reading in, querying)
-- Needs a `Unit` struct that exposes the relevant part of the Unit file for us.
-- iterates over (possible unit) files in several directories (`/usr/lib/systemd/system`, `/etc/systemd/system`, etc).
-- Uses [CoreOS's Go library](https://godoc.org/github.com/coreos/go-systemd/unit) to parse the actual files.
-- has a map of all known units: `map[string]*Unit`
+Package `unit` containing all the unit type declarations, capable of creating an instance of a determined unit type out of definition
+* Uses [CoreOS's Go library](https://godoc.org/github.com/coreos/go-systemd/unit) to parse the actual files.
 
-- Package `unit` containing all the unit type declarations, capable of creating an instance of a determined unit type out of definition
-- Package `system` capable of finding units on FS or by-name in-memory and supervising them(start/stop/return status, etc.)
-- Package `lib` containing 'shared' resources - defined states, errors, statuses
-- Main package capable of booting the system, listening for JSON on a socket
-- Package `systemctl` capable of communicating with the 'init' via JSON messages on a socket
+Package `system` capable of finding units on FS or by-name in-memory and supervising them(start/stop/return status, etc.)
+* Iterates over (possible unit) files in several directories (`/usr/lib/systemd/system`, `/etc/systemd/system`, etc)
+
+Package `lib` containing 'shared' resources - defined states, errors, status declarations
+
+Main package capable of booting the system, listening for JSON on a socket
+
+Package `systemctl` capable of communicating with the 'init' via JSON messages on a socket
 
 
 `Systemctl` that can:
