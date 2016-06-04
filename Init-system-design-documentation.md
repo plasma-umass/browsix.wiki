@@ -116,17 +116,17 @@ Package for managing unit files (reading in, querying)
 - Uses [CoreOS's Go library](https://godoc.org/github.com/coreos/go-systemd/unit) to parse the actual files.
 - has a map of all known units: `map[string]*Unit`
 
-global state:
-- active units
-- `type ActiveUnit struct { definition *Unit; started time.Time; pid int; ... }`
-- map of all active units: `map[string]*ActiveUnit`
-- functions to: start a unit, query for all active units, stop a unit
+- Package `unit` containing all the unit type declarations, capable of creating an instance of a determined unit type out of definition
+- Package `system` capable of finding units on FS or by-name in-memory and supervising them(start/stop/return status, etc.)
+- Package `lib` containing 'shared' resources - defined states, errors, statuses
+- Main package capable of booting the system, listening for JSON on a socket
+- Package `systemctl` capable of communicating with the 'init' via JSON messages on a socket
 
-command line program that can:
+
+`Systemctl` that can:
 - start a unit `systemctl start x`
 - stop a unit `systemctl stop x`
 - show all active units: `systemctl`
-- how does this communicate with `init`? JSON messages on a socket?  writing & reading (possibly JSON) files on a filesystem?
 
 ### Tests:
 - how do we test all of this, so that we're confident that we don't break functionality (without noticing) later in the summer?
@@ -138,10 +138,9 @@ Tests are going to be written for testing of init system as standalone and as a 
 
 ### Steps:
 
-1. Implement `Parse`, `Start` and `Stop` functions of `unit` package. Write tests. (type: simple, options: WorkingDirectory, ExecFile)
-2. `Reload`, `Restart`, `Status`. Write tests.
-3. Implement `systemctl` (using [Cobra](https://github.com/spf13/cobra)), providing access to already implemented functions in `unit` package
-4. Type: `forking` and `oneshot`
-5. Start working on logging. `list-units`, `list-unit-files`
-6. Targets, dependencies
-7. Lacking unit file options
+1. Parsing of unit files
+2. Service unit types 'simple' and 'oneshot' - Start(), Stop()
+3. Unit queue, dependency resolution
+4. Implement `systemctl` (using [Cobra](https://github.com/spf13/cobra)), providing access to already implemented functions in `unit` package
+5. 'Reload', 'Restart', 'Status', 'List-units'
+6. Work on implementing the missing unit types and options
