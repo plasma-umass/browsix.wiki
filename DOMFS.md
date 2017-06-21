@@ -19,3 +19,10 @@ Step 1 should be coming up with a mapping from the DOM (XML) to files and direct
 A simple example of this mapping would be to represent each element in the DOM as a directory.  This directory would have a file per attribute (To read the `src` attribute of the `<a>` tag above, you would open the file named `src`), and a directory called `children` with a subdirectory for each child. A slight complication is: what happens if an element has an attribute called `children`?
 
 After we have a documented mapping for how to represent the DOM as a filesystem, we can then implement this as a filesystem in BrowserFS.
+
+Prior work
+----------
+
+JXON is a mapping between XML and JSON, which I think is very similar to what we are trying to do:
+https://developer.mozilla.org/en-US/docs/Archive/JXON
+(a JSON document much more regularly lends itself to a hierarchical representation, as it doesn't have attributes.
